@@ -30,6 +30,7 @@ def add_staff(self):
         name = data.get("name")
         position = data.get("position")
         salary = data.get("salary")
+        weekly_leave_day = data.get("weekly_leave_day")
 
         db = get_db()
         cursor = db.cursor()
@@ -44,12 +45,13 @@ def add_staff(self):
 
         # INSERT INTO STAFF TABLE
         cursor.execute("""
-            INSERT INTO staffs (name, position, salary, status)
-            VALUES (%s, %s, %s, %s)
+            INSERT INTO staffs (name, position, salary, status, weekly_leave_day)
+            VALUES (%s, %s, %s, %s, %s)
         """, (
             name,
             position,
             salary,
+            weekly_leave_day,
             "Active"
         ))
 

@@ -10,6 +10,7 @@ export default function Staff() {
     const [position, setPosition] = useState("");
     const [salary, setSalary] = useState("");
     const [notFIll, setNotFill] = useState(false);
+    const [weeklyLeaveDay, setWeeklyLeaveDay] = useState("");
 
 
     const handleEdit = (user: any) => {
@@ -80,6 +81,7 @@ export default function Staff() {
                         name: name.trim(),
                         position: position.trim(),
                         salary: salary.trim(),
+                        weekly_leave_day: weeklyLeaveDay.trim(),
                     }),
                 }
             );
@@ -96,7 +98,8 @@ export default function Staff() {
             console.log(error);
         }
     };
-    
+
+
     return (
         <section className="w-full h-full flex flex-col items-start justify-start gap-5 p-5">
              <p className="text-3xl text-blue-700 font-bold">Staff Management</p>
@@ -245,7 +248,7 @@ export default function Staff() {
                             <option value="">Select Position</option>
                             <option value="stylish">Stylish</option>
                             <option value="other">Other</option>
-                        </select>
+                    </select>
 
                     <input
                         className={`w-full p-3 border ${notFIll ? "border-red-500" : "border-gray-300"} mb-3 rounded`}
@@ -254,6 +257,19 @@ export default function Staff() {
                         value={salary}
                         onChange={(e) => setSalary(e.target.value)}
                     />
+
+                    <select
+                        className={`w-full p-3 mb-4 border ${notFIll ? "border-red-500" : "border-gray-300"} rounded-lg`}
+                        value={weeklyLeaveDay}
+                        onChange={(e) => setWeeklyLeaveDay(e.target.value)}
+                    >
+                        <option value="">Select Weekly Leave Day</option>
+                        <option value="monday">Monday</option>
+                        <option value="tuesday">Tuesday</option>
+                        <option value="wednesday">Wednesday</option>
+                        <option value="thursday">Thursday</option>
+                        <option value="friday">Friday</option>
+                    </select>
 
                     <button
                         onClick={addStaff}

@@ -59,6 +59,7 @@ def init_database():
                 position VARCHAR(100) NOT NULL,
                 salary DECIMAL(10,2) DEFAULT 0,
                 status VARCHAR(20) DEFAULT 'Active',
+                weekly_leave_day VARCHAR(20),
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
