@@ -12,7 +12,7 @@ export default function Login() {
       return;
     }
     try {
-      const response = await fetch("http://localhost:8000/login", {
+      const response = await fetch("http://localhost:3308/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

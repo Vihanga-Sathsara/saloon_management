@@ -63,5 +63,5 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"error": "Not Found"}, 404)
 
 
-print("Server running on http://localhost:8000")
-HTTPServer(("localhost", 8000), Handler).serve_forever()
+print("Server running on http://localhost:3308")
+HTTPServer(("localhost", 3308), Handler).serve_forever()

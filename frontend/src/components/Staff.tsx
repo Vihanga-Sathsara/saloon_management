@@ -11,7 +11,27 @@ export default function Staff() {
     const [salary, setSalary] = useState("");
     const [notFIll, setNotFill] = useState(false);
     const [weeklyLeaveDay, setWeeklyLeaveDay] = useState("");
+    const [currentMonth, setCurrentMonth] = useState("");
 
+    const months = [
+        { month: "January",days: 31 },
+        { month: "February", days: 28 },
+        { month: "March", days: 31 },
+        { month: "April", days: 30 },
+        { month: "May", days: 31 },
+        { month: "June", days: 30 },
+        { month: "July", days: 31 },
+        { month: "August", days: 31 },
+        { month: "September", days: 30 },
+        { month: "October", days: 31 },
+        { month: "November", days: 30 },
+        { month: "December", days: 31 }
+    ];
+
+    const now = new Date();
+
+   
+    
 
     const handleEdit = (user: any) => {
         setSelectedUser(user);
@@ -19,12 +39,17 @@ export default function Staff() {
     };
 
     useEffect(() => {
+         const currentMonthName = now.toLocaleString("default", {
+            month: "long",
+        });
+        console.log(currentMonthName);
+        setCurrentMonth(currentMonthName);
         getStaffs();
     }, []);
     
         const getStaffs = async () => {
             try {
-                const response = await fetch("http://localhost:8000/staff");
+                const response = await fetch("http://localhost:3308/staff");
                 const data = await response.json();
     
                 if (data.status === "success") {
@@ -71,7 +96,7 @@ export default function Staff() {
         }
         try {
             const response = await fetch(
-                "http://localhost:8000/add-staff",  
+                "http://localhost:3308/add-staff",  
                 {
                     method: "POST",
                     headers: {
@@ -252,7 +277,7 @@ export default function Staff() {
 
                     <input
                         className={`w-full p-3 border ${notFIll ? "border-red-500" : "border-gray-300"} mb-3 rounded`}
-                        placeholder="Salary"
+                        placeholder="Add Basic Salary"
                         type="number"
                         value={salary}
                         onChange={(e) => setSalary(e.target.value)}
@@ -280,7 +305,8 @@ export default function Staff() {
                     </div>
                 }
                 {activeTab === "attendance" && 
-                    <div className="w-full h-[80%] bg-gray-200 rounded-lg shadow-lg flex flex-col items-center justify-start p-4 overflow-auto">   
+                    <div className="w-full h-[80%] bg-gray-200 rounded-lg shadow-lg flex flex-col items-center justify-start p-4 overflow-auto">  
+                        <p className="text-2xl text-black font-bold mb-5"> Attendance for {currentMonth}</p> 
                         <div className="w-full overflow-x-auto">
                             <table className="min-w-max border border-gray-300">
                                 <thead className="bg-gray-100 text-gray-700 text-sm uppercase">
@@ -301,7 +327,15 @@ export default function Staff() {
                                 </thead>
 
                                 <tbody>
-                                    {/* rows later */}
+                                    {
+                                        months.map((month) => (
+                                            <tr key={month.month}>
+                                                <td className="p-4 text-left border border-gray-300">
+                                                    {month.days}
+                                                </td>
+                                            </tr>
+                                        ))
+                                    }
                                 </tbody>
                             </table>
                         </div>

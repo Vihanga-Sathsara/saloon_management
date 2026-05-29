@@ -4,7 +4,7 @@ import json
 
 DB_HOST = "localhost"
 DB_USER = "root"
-DB_PASSWORD = "Vihanga@1234"
+DB_PASSWORD = ""
 
 DB_NAME = "salon_db"
 

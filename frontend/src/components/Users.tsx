@@ -71,7 +71,7 @@ const Users = () => {
     try {
 
         const response = await fetch(
-            "http://localhost:8000/toggle-status",
+            "http://localhost:3308/toggle-status",
             {
                 method: "POST",
                 headers: {
@@ -111,7 +111,7 @@ const Users = () => {
             return;
         }
 
-        const response = await fetch("http://localhost:8000/add-user", {
+        const response = await fetch("http://localhost:3308/add-user", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -151,7 +151,7 @@ const Users = () => {
 
     const getUsers = async () => {
         try {
-            const response = await fetch("http://localhost:8000/users");
+            const response = await fetch("http://localhost:3308/users");
             const data = await response.json();
 
             if (data.status === "success") {
