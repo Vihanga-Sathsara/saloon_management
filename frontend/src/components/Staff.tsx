@@ -12,6 +12,8 @@ export default function Staff() {
     const [notFIll, setNotFill] = useState(false);
     const [weeklyLeaveDay, setWeeklyLeaveDay] = useState("");
     const [currentMonth, setCurrentMonth] = useState("");
+    const [currentYear, setCurrentYear] = useState(0);
+    const [dateCount, setDateCount] = useState(0);
 
     const months = [
         { month: "January",days: 31 },
@@ -28,11 +30,15 @@ export default function Staff() {
         { month: "December", days: 31 }
     ];
 
-    const now = new Date();
 
-   
+
+  const now = new Date();
+
+   const daysArray = Array.from(
+    { length: dateCount },
+    (_, index) => index + 1
+  );
     
-
     const handleEdit = (user: any) => {
         setSelectedUser(user);
         setIsModalOpen(true);
@@ -42,8 +48,12 @@ export default function Staff() {
          const currentMonthName = now.toLocaleString("default", {
             month: "long",
         });
+        const year = now.getFullYear();
+        setCurrentYear(year);
         console.log(currentMonthName);
         setCurrentMonth(currentMonthName);
+        const totalDays = new Date(year, now.getMonth() + 1, 0).getDate();
+        setDateCount(totalDays);
         getStaffs();
     }, []);
     
@@ -306,7 +316,7 @@ export default function Staff() {
                 }
                 {activeTab === "attendance" && 
                     <div className="w-full h-[80%] bg-gray-200 rounded-lg shadow-lg flex flex-col items-center justify-start p-4 overflow-auto">  
-                        <p className="text-2xl text-black font-bold mb-5"> Attendance for {currentMonth}</p> 
+                        <p className="text-2xl text-black font-bold mb-5"> Attendance for {currentMonth} {currentYear} </p> 
                         <div className="w-full overflow-x-auto">
                             <table className="min-w-max border border-gray-300">
                                 <thead className="bg-gray-100 text-gray-700 text-sm uppercase">
@@ -327,16 +337,36 @@ export default function Staff() {
                                 </thead>
 
                                 <tbody>
-                                    {
-                                        months.map((month) => (
-                                            <tr key={month.month}>
-                                                <td className="p-4 text-left border border-gray-300">
-                                                    {month.days}
-                                                </td>
-                                            </tr>
-                                        ))
-                                    }
-                                </tbody>
+          {daysArray.map((day) => {
+            const dateObj = new Date(currentYear, now.getMonth(), day);
+
+            const dayName = dateObj.toLocaleDateString("en-US", {
+              weekday: "long",
+            });
+
+            return (
+              <tr key={day} className="hover:bg-gray-50">
+                
+                {/* Date */}
+                <td className="border p-2 font-medium">
+                  {day} {dayName}
+                </td>
+
+                {/* Staff attendance cells */}
+                {staffList.map((staff) => (
+                  <td
+                    key={staff.id + day}
+                    className="border p-2 text-center"
+                  >
+                    {/* future: P / A / L mark denna */}
+                    -
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+
                             </table>
                         </div>
                     </div>
