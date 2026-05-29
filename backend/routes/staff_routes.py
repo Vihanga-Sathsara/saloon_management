@@ -45,7 +45,7 @@ def add_staff(self):
 
         # INSERT INTO STAFF TABLE
         cursor.execute("""
-            INSERT INTO staffs (name, position, salary, status, weekly_leave_day)
+            INSERT INTO staffs (name, position, salary,weekly_leave_day,status)
             VALUES (%s, %s, %s, %s, %s)
         """, (
             name,

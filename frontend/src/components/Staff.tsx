@@ -279,7 +279,34 @@ export default function Staff() {
                     </button>
                     </div>
                 }
-                {activeTab === "attendance" && <p className="text-lg text-gray-700">Attendance</p>}
+                {activeTab === "attendance" && 
+                    <div className="w-full h-[80%] bg-gray-200 rounded-lg shadow-lg flex flex-col items-center justify-start p-4 overflow-auto">   
+                        <div className="w-full overflow-x-auto">
+                            <table className="min-w-max border border-gray-300">
+                                <thead className="bg-gray-100 text-gray-700 text-sm uppercase">
+                                    <tr>
+                                        <th className="w-40 p-4 text-left border border-gray-300">
+                                            Month
+                                        </th>
+
+                                        {staffList.map((staff) => (
+                                            <th
+                                                key={staff.id}
+                                                className="w-48 p-4 text-left border border-gray-300 whitespace-nowrap"
+                                            >
+                                                {staff.name}
+                                            </th>
+                                        ))}
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    {/* rows later */}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
                 {activeTab === "salary" && <p className="text-lg text-gray-700">Salary</p>}
             </div>
         </section>
